@@ -151,9 +151,9 @@ window.HEZZA_DATA = {
           "kindEn": "Course",
           "title": "AutoCAD Mastery",
           "titleEn": "AutoCAD Mastery",
-          "desc": "كورس أوتوكاد خاص، كنت بقدّمه كبديل لكورسات MBM.",
-          "descEn": "A private AutoCAD course I taught as an alternative to my MBM courses.",
-          "url": "https://www.instagram.com/procad.mastery"
+          "desc": "كورس أوتوكاد خاص، كنت بقدّمه كبديل لكورسات MBM. تابعوه على إنستجرام.",
+          "descEn": "A private AutoCAD course I taught as an alternative to my MBM courses. Follow it on Instagram.",
+          "url": "https://www.instagram.com/procad.mastery", "keys": "انستا insta"
         }]
     },
     {
