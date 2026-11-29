@@ -9,6 +9,7 @@
   var LS_THEME = 'mh-theme';
   var LS_LANG = 'mh-lang';
   var LS_FAVS = 'mh-favs';
+  var LS_SOUND = 'mh-sound';
 
   var I18N = {
     searchPh: { ar: 'ابحث: مشروع، كورس، أداة...', en: 'Search: project, course, tool...' },
@@ -21,6 +22,8 @@
     toTop: { ar: 'رجوع لأعلى', en: 'Back to top' },
     themeLight: { ar: 'الوضع الفاتح', en: 'Light mode' },
     themeDark: { ar: 'الوضع الغامق', en: 'Dark mode' },
+    soundOn: { ar: 'تشغيل الصوت', en: 'Unmute sound' },
+    soundOff: { ar: 'كتم الصوت', en: 'Mute sound' },
     langBtn: { ar: 'EN', en: 'عربي' },
     statProjects: { ar: 'مشاريع', en: 'Projects' },
     statCourses: { ar: 'كورسات', en: 'Courses' },
@@ -36,6 +39,7 @@
     lang: 'ar',
     theme: 'dark',
     favs: {},
+    sound: true,
     favMode: false,
     query: ''
   };
@@ -46,6 +50,9 @@
       if (t === 'light' || t === 'dark') state.theme = t;
       var l = localStorage.getItem(LS_LANG);
       if (l === 'ar' || l === 'en') state.lang = l;
+      var snd = localStorage.getItem(LS_SOUND);
+      if (snd === 'on') state.sound = true;
+      else if (snd === 'off') state.sound = false;
       var f = JSON.parse(localStorage.getItem(LS_FAVS) || '{}');
       if (f && typeof f === 'object') state.favs = f;
     } catch (e) { /* storage unavailable, use defaults */ }
@@ -56,6 +63,7 @@
       localStorage.setItem(LS_THEME, state.theme);
       localStorage.setItem(LS_LANG, state.lang);
       localStorage.setItem(LS_FAVS, JSON.stringify(state.favs));
+      localStorage.setItem(LS_SOUND, state.sound ? 'on' : 'off');
     } catch (e) { /* storage unavailable */ }
   }
 
@@ -79,6 +87,8 @@
     $('#langBtn').title = isEn() ? 'Switch to Arabic' : 'التبديل للإنجليزية';
     $('#themeBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
     $('#themeBtn').title = state.theme === 'dark' ? t('themeLight') : t('themeDark');
+    var sb = $('#soundBtn');
+    if (sb) { sb.textContent = state.sound ? '🔊' : '🔇'; sb.title = state.sound ? t('soundOff') : t('soundOn'); }
     $('#searchInput').placeholder = t('searchPh');
     $('#favBtnLabel').textContent = t('favorites');
     $('#askFabLabel').textContent = t('ask');
@@ -262,6 +272,50 @@
     $('#stats').style.display = (state.favMode || state.query.trim()) ? 'none' : '';
   }
 
+
+  /* Modern UI click sound (Web Audio, synthesized, no audio file) */
+  var audioCtx = null;
+  function playClick() {
+    if (!state.sound) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      var t0 = audioCtx.currentTime;
+      var gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(0.2, t0 + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.09);
+      gain.connect(audioCtx.destination);
+      var osc = audioCtx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(740, t0);
+      osc.frequency.exponentialRampToValueAtTime(420, t0 + 0.07);
+      osc.connect(gain);
+      osc.start(t0);
+      osc.stop(t0 + 0.1);
+      var len = Math.floor(audioCtx.sampleRate * 0.03);
+      var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      var noise = audioCtx.createBufferSource();
+      noise.buffer = buf;
+      var bp = audioCtx.createBiquadFilter();
+      bp.type = 'bandpass'; bp.frequency.value = 3200; bp.Q.value = 1;
+      var ng = audioCtx.createGain();
+      ng.gain.setValueAtTime(0.1, t0);
+      ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.03);
+      noise.connect(bp); bp.connect(ng); ng.connect(audioCtx.destination);
+      noise.start(t0); noise.stop(t0 + 0.03);
+    } catch (e) { /* audio unavailable, stay silent */ }
+  }
+  function closestInteractive(node) {
+    while (node && node !== document) {
+      if (node.matches && node.matches('button, a, input, select, textarea, label, [role="button"]')) return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
   /* Scroll reveal */
   var observer = null;
   function observeReveals() {
@@ -296,6 +350,19 @@
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       saveState();
       applyChrome();
+    });
+
+    $('#soundBtn').addEventListener('click', function () {
+      state.sound = !state.sound;
+      saveState();
+      applyChrome();
+      if (state.sound) playClick();
+    });
+
+    document.addEventListener('click', function (ev) {
+      var el = closestInteractive(ev.target);
+      if (!el || el.id === 'soundBtn') return;
+      playClick();
     });
 
     $('#langBtn').addEventListener('click', function () {
