@@ -76,6 +76,15 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
+  /* Normalize Arabic for search: hamza forms to plain alef, teh marbuta
+     to heh, alef maksura to yeh, strip diacritics and tatweel. */
+  function norm(str) {
+    return String(str == null ? '' : str)
+      .replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+      .replace(/[\u064B-\u0652\u0640]/g, '')
+      .toLowerCase();
+  }
+
   var $ = function (sel) { return document.querySelector(sel); };
 
   function applyChrome() {
@@ -159,10 +168,14 @@
     });
   }
 
-  function itemMatches(item, q) {
+  function itemMatches(item, q, secTitle, secTitleEn) {
     if (!q) return true;
-    var hay = (L(item, 'title') + ' ' + L(item, 'desc') + ' ' + L(item, 'kind')).toLowerCase();
-    return hay.indexOf(q.toLowerCase()) !== -1;
+    var hay = norm(
+      L(item, 'title') + ' ' + (item.titleEn || '') + ' ' +
+      L(item, 'desc') + ' ' + (item.descEn || '') + ' ' +
+      L(item, 'kind') + ' ' + (item.kindEn || '') + ' ' + (item.keys || '') + ' ' +
+      (item.url || '') + ' ' + (secTitle || '') + ' ' + (secTitleEn || ''));
+    return hay.indexOf(norm(q)) !== -1;
   }
 
   function cardHtml(item) {
@@ -197,7 +210,7 @@
     D.sections.forEach(function (sec) {
       var items = sec.items.filter(function (it) {
         if (state.favMode && !state.favs[it.id]) return false;
-        return itemMatches(it, q);
+        return itemMatches(it, q, L(sec, 'title'), sec.titleEn);
       });
       total += items.length;
       if (sec.id === 'contact') {
@@ -390,6 +403,10 @@
       document.body.classList.toggle('fav-mode', state.favMode);
       $('#tiles').style.display = (state.favMode || state.query.trim()) ? 'none' : '';
       $('#stats').style.display = (state.favMode || state.query.trim()) ? 'none' : '';
+      if (state.query.trim()) {
+        var rb = $('#resultsBar');
+        if (rb) rb.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
 
     $('#clearSearch').addEventListener('click', function () {
