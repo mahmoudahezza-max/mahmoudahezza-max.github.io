@@ -21,7 +21,7 @@ window.HEZZA_DATA = {
     "socials": [
       { "label": "GitHub", "labelEn": "GitHub", "url": "https://github.com/mahmoudahezza-max" },
       { "label": "YouTube", "labelEn": "YouTube", "url": "https://www.youtube.com/channel/UCIDNiOuz4AdS_bCLArHH00g" },
-      { "label": "Facebook", "labelEn": "Facebook", "url": "https://www.facebook.com/profile.php?id=61596630460275" },
+      { "label": "Facebook", "labelEn": "Facebook", "url": "https://www.facebook.com/mahmoud.hezza.2025" },
       { "label": "WhatsApp", "labelEn": "WhatsApp", "url": "https://wa.me/201143696699" },
       { "label": "Email", "labelEn": "Email", "url": "mailto:mahmoudahezza@gmail.com" }
     ]
@@ -282,7 +282,7 @@ window.HEZZA_DATA = {
           "titleEn": "Facebook",
           "desc": "بروفايلي الشخصي على فيسبوك.",
           "descEn": "My personal Facebook profile.",
-          "url": "https://www.facebook.com/profile.php?id=61596630460275"
+          "url": "https://www.facebook.com/mahmoud.hezza.2025"
         },
         {
           "id": "itm-link-mbm",
