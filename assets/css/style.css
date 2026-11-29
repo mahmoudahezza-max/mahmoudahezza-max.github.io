@@ -13,6 +13,7 @@
   --bg:#0c0c10; --card:#16161d; --card2:#1d1d27; --line:#2a2a37;
   --text:#f2f2f6; --muted:#9a9aab;
   --accent:#2E7CF6; --accent2:#38BDF8; --accent-ink:#ffffff;
+  --glow:34%;
   --ink:#06182e;
   --free:#34d399; --paid:#ff7a88; --fav:#ff5d6c;
 }
@@ -23,6 +24,7 @@
   --bg-rgb:244,247,251;
   --bg:#F4F7FB; --card:#ffffff; --card2:#EDF2F9; --line:#DCE4EF;
   --text:#0F1B2D; --muted:#5A6B84; --accent-ink:#0B3D91;
+  --glow:20%;
 }
 :root[data-theme="light"] .badge.free{color:#0a7d55}
 :root[data-theme="light"] .badge.paid{color:#c2283b}
@@ -33,6 +35,7 @@ body{
   background:var(--bg); color:var(--text);
   font-family:'Cairo',system-ui,sans-serif; line-height:1.7;
   background-image:
+    radial-gradient(1200px 620px at 50% -8%,color-mix(in srgb,var(--accent) var(--glow),transparent),transparent 72%),
     radial-gradient(900px 420px at 85% -8%,color-mix(in srgb,var(--accent2) 22%,transparent),transparent),
     radial-gradient(700px 400px at 0% 8%,color-mix(in srgb,var(--accent) 10%,transparent),transparent);
   background-repeat:no-repeat;
