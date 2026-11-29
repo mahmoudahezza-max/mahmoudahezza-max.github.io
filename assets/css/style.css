@@ -13,7 +13,6 @@
   --bg:#0c0c10; --card:#16161d; --card2:#1d1d27; --line:#2a2a37;
   --text:#f2f2f6; --muted:#9a9aab;
   --accent:#2E7CF6; --accent2:#38BDF8; --accent-ink:#ffffff;
-  --glow:42%;
   --ink:#06182e;
   --free:#34d399; --paid:#ff7a88; --fav:#ff5d6c;
 }
@@ -24,7 +23,6 @@
   --bg-rgb:244,247,251;
   --bg:#F4F7FB; --card:#ffffff; --card2:#EDF2F9; --line:#DCE4EF;
   --text:#0F1B2D; --muted:#5A6B84; --accent-ink:#0B3D91;
-  --glow:20%;
 }
 :root[data-theme="light"] .badge.free{color:#0a7d55}
 :root[data-theme="light"] .badge.paid{color:#c2283b}
@@ -34,11 +32,18 @@ html{scroll-behavior:smooth}
 body{
   background:var(--bg); color:var(--text);
   font-family:'Cairo',system-ui,sans-serif; line-height:1.7;
-  background-image:
-    radial-gradient(1300px 760px at 50% 230px,color-mix(in srgb,var(--accent) var(--glow),transparent),transparent 70%),
-    radial-gradient(900px 420px at 85% -8%,color-mix(in srgb,var(--accent2) 22%,transparent),transparent),
-    radial-gradient(700px 400px at 0% 8%,color-mix(in srgb,var(--accent) 10%,transparent),transparent);
-  background-repeat:no-repeat;
+  background-image:none;
+}
+/* Hero glow, same technique as the reference site, in blue (hue 217):
+   a fixed full-viewport wash, brightest above the hero, fading into dark. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.78) 0,rgba(0,0,0,.3) 14%,transparent 30%,transparent 70%,rgba(0,0,0,.3) 86%,rgba(0,0,0,.78) 100%),
+    radial-gradient(90vw 95vh at 50% -12%,hsl(217 95% 50%/.92),hsl(217 92% 42%/.45) 42%,hsl(217 90% 36%/.12) 66%,transparent 80%),
+    radial-gradient(55vw 50vh at 50% 108%,hsl(217 88% 42%/.28),transparent 72%),
+    radial-gradient(36vw 40vh at 100% 55%,color-mix(in srgb,var(--accent2) 22%,transparent),transparent 72%),
+    linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.34))}
+:root[data-theme="light"] body::before{background:radial-gradient(90vw 70vh at 50% -12%,hsl(217 95% 58%/.30),transparent 78%),radial-gradient(36vw 40vh at 100% 55%,color-mix(in srgb,var(--accent2) 12%,transparent),transparent 72%)}
 }
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
