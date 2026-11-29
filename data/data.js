@@ -98,17 +98,6 @@ window.HEZZA_DATA = {
           "url": "https://www.facebook.com/profile.php?id=61596786310239"
         },
         {
-          "id": "itm-solmara",
-          "type": "link",
-          "kind": "منصة تعلم",
-          "kindEn": "Learning platform",
-          "title": "SOLMARA",
-          "titleEn": "SOLMARA",
-          "desc": "تعلّم أونلاين باحتراف، كورسات عملية في الذكاء الاصطناعي والأوتوكاد.",
-          "descEn": "Professional online learning, practical courses in AI and AutoCAD.",
-          "url": "https://www.facebook.com/profile.php?id=61596777213853"
-        },
-        {
           "id": "itm-arsheef",
           "type": "link",
           "kind": "قناة يوتيوب",
@@ -130,20 +119,6 @@ window.HEZZA_DATA = {
       "descEn": "Online courses on Google Meet, practical and from scratch.",
       "accent": "#2E7CF6",
       "items": [
-        {
-          "id": "itm-course-autocad",
-          "type": "link",
-          "kind": "كورس",
-          "kindEn": "Course",
-          "title": "أوتوكاد NAIRA",
-          "titleEn": "AutoCAD NAIRA",
-          "desc": "أوتوكاد من الصفر مع تطبيقات الذكاء الاصطناعي. 6 محاضرات أونلاين، والبداية 15 ديسمبر.",
-          "descEn": "AutoCAD from scratch with AI applications. 6 online sessions, starting 15 December.",
-          "url": "https://wa.me/201143696699",
-          "badge": "600 جنيه",
-          "badgeEn": "600 EGP",
-          "badgeClass": "paid"
-        },
         {
           "id": "itm-course-ai",
           "type": "link",
@@ -168,8 +143,18 @@ window.HEZZA_DATA = {
           "desc": "الكورس الرئيسي في MBM Academy، أوتوكاد عملي بأدوات الذكاء الاصطناعي.",
           "descEn": "The flagship course at MBM Academy, practical AutoCAD with AI tools.",
           "url": "https://www.facebook.com/profile.php?id=61596786310239"
-        }
-      ]
+        },
+        {
+          "id": "itm-course-mastery",
+          "type": "link",
+          "kind": "كورس",
+          "kindEn": "Course",
+          "title": "AutoCAD Mastery",
+          "titleEn": "AutoCAD Mastery",
+          "desc": "كورس أوتوكاد خاص، كنت بقدّمه كبديل لكورسات MBM.",
+          "descEn": "A private AutoCAD course I taught as an alternative to my MBM courses.",
+          "url": "https://www.instagram.com/procad.mastery"
+        }]
     },
     {
       "id": "tools",
@@ -309,17 +294,6 @@ window.HEZZA_DATA = {
           "desc": "صفحة الأكاديمية على فيسبوك.",
           "descEn": "The academy page on Facebook.",
           "url": "https://www.facebook.com/profile.php?id=61596786310239"
-        },
-        {
-          "id": "itm-link-solmara",
-          "type": "link",
-          "kind": "صفحة",
-          "kindEn": "Page",
-          "title": "SOLMARA",
-          "titleEn": "SOLMARA",
-          "desc": "صفحة سولمارا للتعلم أونلاين على فيسبوك.",
-          "descEn": "The Solmara online learning page on Facebook.",
-          "url": "https://www.facebook.com/profile.php?id=61596777213853"
         },
         {
           "id": "itm-link-whatsapp",
