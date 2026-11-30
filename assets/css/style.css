@@ -22,7 +22,7 @@
   color-scheme:light;
   --bg-rgb:244,247,251;
   --bg:#F4F7FB; --card:#ffffff; --card2:#EDF2F9; --line:#DCE4EF;
-  --text:#0F1B2D; --muted:#5A6B84; --accent-ink:#0B3D91;
+  --text:#0F1B2D; --muted:#5A6B84; --accent-ink:#000000;
 }
 :root[data-theme="light"] .badge.free{color:#0a7d55}
 :root[data-theme="light"] .badge.paid{color:#c2283b}
